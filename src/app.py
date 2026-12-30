@@ -101,8 +101,8 @@ def data_chat():
 
     with st.container(horizontal=True, horizontal_alignment="distribute", vertical_alignment="center"):
         with st.container(gap="xxsmall"):
-            st.title(":material/forum: :violet[Converse com os dados]", anchor=False)
-            st.caption("Faça perguntas em português sobre suas vendas.")
+            st.title(":material/forum: Converse com os dados", anchor=False)
+            st.caption("O agente consulta os indicadores calculados para responder sobre as vendas.")
         st.badge("IA · OpenRouter", icon=":material/auto_awesome:", color="violet")
 
     st.space("small")
@@ -114,7 +114,7 @@ def data_chat():
         with st.chat_message(msg["role"]):
             st.markdown(msg["content"])
 
-    if prompt := st.chat_input("Ex.: Qual foi a receita total e o ticket médio?"):
+    if prompt := st.chat_input("Faça uma pergunta sobre os dados"):
         st.session_state.messages.append({"role": "user", "content": prompt})
         with st.chat_message("user"):
             st.markdown(prompt)
